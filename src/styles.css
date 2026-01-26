@@ -1,0 +1,139 @@
+:root {
+  --bg: #0b0b0b;
+  --card: #111;
+  --border: #1f1f1f;
+  --text: #f5f5f5;
+  --muted: #a1a1a1;
+  --accent: #22c55e;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 3;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  position: relative;
+  z-index: 3;
+}
+
+label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+select,
+input {
+  background: #000;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  color: var(--text);
+  cursor: pointer;
+  pointer-events: auto;
+  position: relative;
+  z-index: 4;
+}
+
+select:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.resume-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+.total {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 24px 0;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  background: #000;
+  color: white;
+  cursor: pointer;
+  pointer-events: auto;
+  position: relative;
+  z-index: 4;
+}
+
+button.primary:hover {
+  opacity: 0.9;
+}
+/* 🔥 FORÇA ABSOLUTA DE CLIQUE 🔥 */
+* {
+  pointer-events: auto !important;
+}
+
+body,
+.container,
+.grid,
+.card {
+  pointer-events: auto !important;
+}
+body::before,
+body::after,
+.container::before,
+.container::after,
+.card::before,
+.card::after {
+  pointer-events: none !important;
+}
